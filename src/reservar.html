@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservar traslado — Arena y Mar Holbox</title>
+<meta name="claude:search" content="Concept prototype of a redesigned bilingual (Spanish/English) website for a private airport transfer service from Cancún Airport to Holbox island and the Riviera Maya. Visitors get an instant fixed-price quote, see the door-to-door journey step by step, compare routes and walk through a demo booking flow. Warm sand, teal and sunset-gold travel design; a pitch mockup, not a live booking site.">
+<script>document.documentElement.lang=(function(){try{var l=localStorage.getItem('aym-lang');if(l)return l}catch(e){}return(navigator.language||'es').slice(0,2)==='es'?'es':'en'})()</script>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="site-header" id="site-header"></header>
+<main>
+
+<section class="page-hero" style="padding-bottom:24px">
+  <div class="wrap">
+    <div class="eyebrow"><span class="es">Reserva en 2 minutos · sin tarjeta</span><span class="en">Book in 2 minutes · no card</span></div>
+    <h1 class="es" style="max-width:none">Reserva tu traslado</h1><h1 class="en" style="max-width:none">Book your transfer</h1>
+  </div>
+</section>
+
+<div class="wrap book" id="booking">
+  <div>
+    <div class="progress" id="progress">
+      <div><span class="es">1 · Tu viaje</span><span class="en">1 · Your trip</span></div>
+      <div><span class="es">2 · Fecha y vuelo</span><span class="en">2 · Date & flight</span></div>
+      <div><span class="es">3 · Tus datos</span><span class="en">3 · Your details</span></div>
+    </div>
+    <div class="panel">
+
+      <div class="step" data-step="1">
+        <h2 class="es">¿A dónde te llevamos?</h2><h2 class="en">Where are we taking you?</h2>
+        <p class="sub es">Todas las rutas salen del Aeropuerto Internacional de Cancún.</p><p class="sub en">All routes start at Cancún International Airport.</p>
+        <div class="opts" id="b-routes"></div>
+        <div class="row2">
+          <div class="field"><span class="label es">Pasajeros</span><span class="label en">Passengers</span><div class="stepper" id="b-pax"></div></div>
+          <div class="field"><span class="label es">Tipo de viaje</span><span class="label en">Trip type</span><div class="toggle" id="b-trip"></div></div>
+        </div>
+        <p class="hint es">Hasta 3 personas viajan en sedán; de 4 a 20, en camioneta. Lo asignamos automáticamente.</p>
+        <p class="hint en">Up to 3 people ride in a sedan; 4 to 20 in a van. We assign it automatically.</p>
+        <div class="actions"><span></span><button type="button" class="btn btn-sun" data-next="1"><span class="es">Continuar</span><span class="en">Continue</span><i data-ic="arrow"></i></button></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h2 class="es">¿Cuándo llegas?</h2><h2 class="en">When do you arrive?</h2>
+        <p class="sub es">Reserva con al menos 24 horas de anticipación.</p><p class="sub en">Please book at least 24 hours in advance.</p>
+        <div class="row2">
+          <div class="field"><label for="b-date" class="es">Fecha de llegada</label><label for="b-date" class="en">Arrival date</label><input class="input" type="date" id="b-date"></div>
+          <div class="field"><label for="b-time" class="es">Hora de aterrizaje</label><label for="b-time" class="en">Landing time</label><input class="input" type="time" id="b-time"></div>
+        </div>
+        <div class="field"><label for="b-flight" class="es">Número de vuelo (opcional)</label><label for="b-flight" class="en">Flight number (optional)</label><input class="input" id="b-flight" placeholder="AM 583" maxlength="20" autocomplete="off"></div>
+        <div class="note"><i data-ic="plane"></i><span class="es">Con tu número de vuelo seguimos tu llegada en tiempo real y ajustamos la recogida si hay retrasos.</span><span class="en">With your flight number we follow your arrival in real time and adjust the pickup if there are delays.</span></div>
+        <div id="b-return" style="margin-top:22px">
+          <h3 class="es" style="margin-bottom:12px">Tu regreso</h3><h3 class="en" style="margin-bottom:12px">Your return</h3>
+          <div class="row2">
+            <div class="field"><label for="b-rdate" class="es">Fecha de regreso</label><label for="b-rdate" class="en">Return date</label><input class="input" type="date" id="b-rdate"></div>
+            <div class="field"><label for="b-rtime" class="es">Hora de tu vuelo de salida</label><label for="b-rtime" class="en">Departure flight time</label><input class="input" type="time" id="b-rtime"></div>
+          </div>
+          <p class="hint es">Con la hora de tu vuelo calculamos a qué hora recogerte y te la confirmamos.</p><p class="hint en">From your flight time we work out your pickup time and confirm it with you.</p>
+        </div>
+        <div class="actions"><button type="button" class="btn btn-ghost" data-back="1"><span class="es">Atrás</span><span class="en">Back</span></button><button type="button" class="btn btn-sun" data-next="1"><span class="es">Continuar</span><span class="en">Continue</span><i data-ic="arrow"></i></button></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h2 class="es">¿A nombre de quién?</h2><h2 class="en">Who is the booking for?</h2>
+        <p class="sub es">Este nombre irá en el letrero de tu chofer.</p><p class="sub en">This name goes on your driver's sign.</p>
+        <div class="field"><label for="b-name" class="es">Nombre completo</label><label for="b-name" class="en">Full name</label><input class="input" id="b-name" autocomplete="name"></div>
+        <div class="row2">
+          <div class="field"><label for="b-email" class="es">Correo electrónico</label><label for="b-email" class="en">Email</label><input class="input" type="email" id="b-email" autocomplete="email"></div>
+          <div class="field"><label for="b-phone">WhatsApp</label><input class="input" type="tel" id="b-phone" placeholder="+52 …" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="b-hotel" class="es">Hotel o dirección de destino (opcional)</label><label for="b-hotel" class="en">Hotel or destination address (optional)</label><input class="input" id="b-hotel"></div>
+        <div class="field"><label for="b-notes" class="es">Notas (opcional)</label><label for="b-notes" class="en">Notes (optional)</label><textarea class="input" id="b-notes" rows="3" maxlength="500"></textarea></div>
+        <div class="note"><i data-ic="shield"></i><span class="es">No pedimos tarjeta. Al confirmar te contactamos por WhatsApp para coordinar el pago.</span><span class="en">We don't ask for a card. After you confirm we contact you on WhatsApp to arrange payment.</span></div>
+        <div class="actions"><button type="button" class="btn btn-ghost" data-back="1"><span class="es">Atrás</span><span class="en">Back</span></button><button type="button" class="btn btn-sun" data-next="1"><span class="es">Confirmar reserva</span><span class="en">Confirm booking</span><i data-ic="check"></i></button></div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="done-card">
+          <div class="badge"><i data-ic="check"></i></div>
+          <h2><span class="es">¡Listo, </span><span class="en">All set, </span><span id="b-name-out"></span>!</h2>
+          <p class="es" style="color:var(--ink-2);max-width:48ch">Tu traslado quedó reservado. Guarda tu referencia:</p>
+          <p class="en" style="color:var(--ink-2);max-width:48ch">Your transfer is booked. Keep your reference:</p>
+          <span class="ref" id="b-ref"></span>
+          <div class="next">
+            <div><b class="es">1 · Confirmación</b><b class="en">1 · Confirmation</b><span class="es">Recibes un correo con todos los detalles.</span><span class="en">You get an email with all the details.</span></div>
+            <div><b class="es">2 · WhatsApp</b><b class="en">2 · WhatsApp</b><span class="es">Te escribimos para coordinar el pago y tu chofer.</span><span class="en">We message you to arrange payment and your driver.</span></div>
+            <div><b class="es">3 · El día del viaje</b><b class="en">3 · Travel day</b><span class="es">Seguimos tu vuelo y te esperamos con letrero.</span><span class="en">We track your flight and meet you with a sign.</span></div>
+          </div>
+          <a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener"><i data-ic="chat"></i><span class="es">Enviar mi reserva por WhatsApp</span><span class="en">Send my booking on WhatsApp</span></a>
+          <a class="link" href="index.html"><span class="es">Volver al inicio</span><span class="en">Back to home</span></a>
+          <p class="tiny es">Prototipo: esta reserva es una demostración y no se envió a nadie.</p>
+          <p class="tiny en">Prototype: this booking is a demo and was not sent to anyone.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <aside class="summary" id="b-summary"></aside>
+</div>
+
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
